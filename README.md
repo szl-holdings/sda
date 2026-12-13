@@ -41,6 +41,10 @@ source evidence. It is no longer a standalone publication authority.
 
 **Canonical engine:** [szl-holdings/khipu-sda-core](https://github.com/szl-holdings/khipu-sda-core)
 
+## Scope and data boundary
+
+This repository preserves a historical, read-only SDA surface for noisy sensor tracks, graph relationships, policy-aware advisory verdicts, and receipt context. Packaged tracks and anomaly baselines are demonstration data, not operational-accuracy evidence. Historical source can be inspected locally without publishing it, and optional browser reads may reach external APIs. A non-clinical or synthetic-only boundary is not stated; clinical use and patient-data or PHI handling are UNKNOWN.
+
 ## Mission brief
 
 The preserved SDA surface demonstrates a read-only operating picture for noisy
@@ -135,3 +139,17 @@ licensed research listed in the application. SZL Holdings is not affiliated
 with True Anomaly, and no proprietary implementation is represented here.
 
 Estate on Hugging Face: models, datasets and Spaces are published under the [SZLHOLDINGS](https://huggingface.co/SZLHOLDINGS) org.
+
+
+
+## What this is NOT
+
+- Not canonical: `khipu-sda-core` owns current SDA engine authority, and this repository is no longer a standalone publication authority.
+- Not standalone-publishable: `FOLD.md` disables standalone Hugging Face publication, including from alternate source directories.
+- Not standalone runtime-qualified: the standalone drift verifier fails closed while the repository is folded, and an extant historical Space is not current source or readiness authority.
+- Not a current deployment: the historical Space id was absent on the Hub when checked September 29, 2026. The publisher and drift verifier refuse an absent target and never create or revive a Space; recreation is an owner decision. The local server reports `NOT_DEPLOYED`.
+- Not current provenance: `SPACE_PROVENANCE.json` preserves a July 30, 2026 observation whose historical fields must not be promoted as current state.
+- Not operational-accuracy evidence: packaged tracks and anomaly baselines remain demonstration data.
+- Not an autonomous controller: Λ remains Conjecture 1 and advisory, a separately named policy gate owns control, and effectors are simulated.
+- Not proof of effectiveness: receipt verification establishes integrity only within its stated scope, not prediction accuracy, operational readiness, or real-world effectiveness.
+- Not a deployment or promotion claim when run locally: `/readyz` remains fail-closed without an exact `SOURCE_BINDING.json`.
