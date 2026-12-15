@@ -41,15 +41,10 @@ source evidence. It is no longer a standalone publication authority.
 
 **Canonical engine:** [szl-holdings/khipu-sda-core](https://github.com/szl-holdings/khipu-sda-core)
 
-## Scope and data boundary
-
-This repository preserves a historical, read-only SDA surface for noisy sensor tracks, graph relationships, policy-aware advisory verdicts, and receipt context. Packaged tracks and anomaly baselines are demonstration data, not operational-accuracy evidence. Historical source can be inspected locally without publishing it, and optional browser reads may reach external APIs. A non-clinical or synthetic-only boundary is not stated; clinical use and patient-data or PHI handling are UNKNOWN.
-
 ## Mission brief
 
-The preserved SDA surface demonstrates a read-only operating picture for noisy
-sensor tracks, graph relationships, policy-aware advisory verdicts, and receipt
-context.
+A read-only operating picture for noisy sensor tracks, graph relationships,
+policy-aware advisory verdicts, and receipt context.
 
 **Detect → Fuse → Govern → Verify**
 
@@ -58,25 +53,22 @@ context.
 - Keep Λ advisory; a separately named policy gate owns control.
 - Carry evidence fields downstream for independent verification.
 
+## Scope and data boundary
+
+This repository preserves a historical, read-only SDA surface for noisy sensor tracks, graph relationships, policy-aware advisory verdicts, and receipt context. Packaged tracks and anomaly baselines are demonstration data, not operational-accuracy evidence. Historical source can be inspected locally without publishing it, and optional browser reads may reach external APIs. A non-clinical or synthetic-only boundary is not stated; clinical use and patient-data or PHI handling are UNKNOWN.
+
 ## Current authority and evidence
 
 - **CANONICAL:** `khipu-sda-core` owns current SDA engine authority.
 - **NO STANDALONE PUBLICATION:** `FOLD.md` disables standalone Hugging Face
-  publication from this repository, including alternate source directories.
-- **NO STANDALONE RUNTIME QUALIFICATION:** the standalone drift verifier also
-  fails closed while this repository is folded. An extant historical Space is
-  not current source or readiness authority.
-- **SPACE ABSENT:** the historical Space id is absent on the Hub (checked
-  September 29, 2026). Even if unfolded, the publisher and the drift verifier
-  refuse an absent target with `Space absent` and never create or revive a
-  Space; recreating it is an owner decision. The local server neither probes
-  that id nor reports it as a deployment (`/.well-known/szl-source.json`
-  reports `NOT_DEPLOYED`).
+  publication, including from alternate source directories.
+- **NO STANDALONE RUNTIME QUALIFICATION:** the standalone drift verifier fails
+  closed while folded. The historical Space id was absent on the Hub
+  (September 29, 2026); tooling never creates or revives it, and the local
+  server reports `NOT_DEPLOYED`.
 - **HISTORICAL SNAPSHOT:** `SPACE_PROVENANCE.json` preserves the July 30, 2026
-  observation. Its historical source-of-record and runtime fields must not be
-  promoted as current state.
-- **MODELED:** packaged tracks and anomaly baselines remain demonstration data,
-  not operational-accuracy evidence.
+  observation; its fields must not be promoted as current state.
+- **MODELED:** packaged tracks and anomaly baselines are demonstration data.
 - **CONJECTURE / ROADMAP:** Λ remains Conjecture 1 and advisory. Effectors are
   simulated.
 
@@ -86,23 +78,16 @@ effectiveness.
 
 ## Run locally
 
-Historical source can still be inspected locally without publishing it.
-Requires Python 3.12.
+Requires Python 3.12. Local inspection publishes nothing.
 
 ```bash
 git clone https://github.com/szl-holdings/sda.git
 cd sda
 python server.py
-```
-
-Open `http://127.0.0.1:7860` and check process liveness:
-
-```bash
 curl http://127.0.0.1:7860/livez
 ```
 
-Local `/readyz` remains fail-closed without an exact `SOURCE_BINDING.json`.
-That local behavior is not a deployment or promotion claim.
+Local `/readyz` stays fail-closed without an exact `SOURCE_BINDING.json`.
 
 ## Verify the repository
 
@@ -112,44 +97,23 @@ python -m compileall -q server.py szl_source_attestation.py scripts tests
 python -m pytest -q
 ```
 
-The native suite checks health boundaries, source-attestation behavior, folded
-publication/verification denial, and workflow source binding.
-
-## System boundaries
-
-- `server.py` preserves the historical read-only surface and evidence routes.
-- `index.html` and vendored assets render locally without a runtime CDN.
-- Optional browser reads may reach external APIs; unavailable sources stay
-  distinct from packaged snapshots and demo data.
-- The repository has no application database or write API.
-- Source binding does not claim reproducible builds, binary provenance, or
-  serving-process identity.
+The suite checks health boundaries, source attestation, folded
+publication/verification denial, and workflow source binding. The repository
+has no application database or write API, and source binding does not claim
+reproducible builds or serving-process identity.
 
 ## Project routes
 
-- [Fold and canonical-authority record](FOLD.md)
-- [Historical Space provenance snapshot](SPACE_PROVENANCE.json)
-- [Canonical SDA engine](https://github.com/szl-holdings/khipu-sda-core)
-- [Security policy](https://github.com/szl-holdings/.github/security/policy)
-- [Commit history](https://github.com/szl-holdings/sda/commits/main)
-- [Apache-2.0 license](LICENSE)
+- [Fold record](FOLD.md) · [Historical Space provenance](SPACE_PROVENANCE.json) · [Canonical engine](https://github.com/szl-holdings/khipu-sda-core)
+- [Security policy](https://github.com/szl-holdings/.github/security/policy) · [Apache-2.0 license](LICENSE)
 
 Clean-room implementation informed by public descriptions and permissively
-licensed research listed in the application. SZL Holdings is not affiliated
-with True Anomaly, and no proprietary implementation is represented here.
-
-Estate on Hugging Face: models, datasets and Spaces are published under the [SZLHOLDINGS](https://huggingface.co/SZLHOLDINGS) org.
-
-
+licensed research. SZL Holdings is not affiliated with True Anomaly.
 
 ## What this is NOT
 
-- Not canonical: `khipu-sda-core` owns current SDA engine authority, and this repository is no longer a standalone publication authority.
-- Not standalone-publishable: `FOLD.md` disables standalone Hugging Face publication, including from alternate source directories.
-- Not standalone runtime-qualified: the standalone drift verifier fails closed while the repository is folded, and an extant historical Space is not current source or readiness authority.
-- Not a current deployment: the historical Space id was absent on the Hub when checked September 29, 2026. The publisher and drift verifier refuse an absent target and never create or revive a Space; recreation is an owner decision. The local server reports `NOT_DEPLOYED`.
-- Not current provenance: `SPACE_PROVENANCE.json` preserves a July 30, 2026 observation whose historical fields must not be promoted as current state.
-- Not operational-accuracy evidence: packaged tracks and anomaly baselines remain demonstration data.
-- Not an autonomous controller: Λ remains Conjecture 1 and advisory, a separately named policy gate owns control, and effectors are simulated.
-- Not proof of effectiveness: receipt verification establishes integrity only within its stated scope, not prediction accuracy, operational readiness, or real-world effectiveness.
-- Not a deployment or promotion claim when run locally: `/readyz` remains fail-closed without an exact `SOURCE_BINDING.json`.
+- Not canonical, standalone-publishable, or runtime-qualified (see above).
+- Not a current deployment or current provenance.
+- Not operational-accuracy evidence or proof of effectiveness.
+- Not an autonomous controller: a separately named policy gate owns control.
+- Not a deployment or promotion claim when run locally.
